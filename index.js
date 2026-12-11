@@ -14,7 +14,7 @@ export function analyzeAtsResume(resumeText, jobDescription = '') {
   const missing = jdTokens.filter((t) => !resumeTokens.has(t));
   const keywordScore = jdTokens.length ? Math.round((matched.length / jdTokens.length) * 100) : 75;
 
-  const metricMatches = resume.match(/\b\d+(?:\.\d+)?\s*(?:%|x|\+|ms|s|k|m|hours?|days?|users?|tools?|agents?)\b/gi) || [];
+  const metricMatches = resume.match(/\b\d+(?:\.\d+)?\s*(?:%|x|\+|ms|s|k|m|hours?|days?|users?|tools?|agents?)(?=\s|$|[.,;])/gi) || [];
   const impactScore = Math.min(100, metricMatches.length * 25);
 
   const verbHits = ACTION_VERBS.filter((v) => resumeTokens.has(v));
