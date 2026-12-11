@@ -2,7 +2,7 @@ const STOP_WORDS = new Set(['the','and','for','with','that','this','from','have'
 const ACTION_VERBS = ['built','architected','engineered','developed','implemented','designed','optimized','automated','deployed','led','created','launched'];
 
 export function tokenize(text) {
-  return String(text || '').toLowerCase().replace(/[^a-z0-9+#.\s-]/g, ' ').split(/\s+/).filter((w) => w.length >= 2 && !STOP_WORDS.has(w));
+  return String(text || '').toLowerCase().replace(/[^a-z0-9+#.\s-]/g, ' ').split(/\s+/).map((w) => w.replace(/^\.+|\.+$/g, '')).filter((w) => w.length >= 2 && !STOP_WORDS.has(w));
 }
 
 export function analyzeAtsResume(resumeText, jobDescription = '') {
