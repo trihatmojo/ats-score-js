@@ -1,0 +1,13 @@
+{
+  "name": "ats-score-js",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js library for 4-dimension ATS resume scoring and job description keyword gap analysis.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": ["ats", "resume", "cv", "keyword-gap", "nodejs", "career"],
+  "author": "Bagas Trihat (@trihatmojo)",
+  "license": "MIT"
+}
